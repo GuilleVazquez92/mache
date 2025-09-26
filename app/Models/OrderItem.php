@@ -6,17 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class OrderItem extends Model
 {
-    protected $fillable =[
-        'name',
-        'price',
-        'tax',
-        'quantity',
-        'product_id',
-        'order_id'
+    protected $fillable = [
+        'order_id','product_id','name','price','tax','quantity','description'
     ];
 
-    public function product()
+    protected $casts = [
+        'description' => 'array', // JSON decode automático
+    ];
+
+    public function order()
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Order::class);
     }
 }

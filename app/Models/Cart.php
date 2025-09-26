@@ -13,14 +13,15 @@ class Cart extends Model
 
     public $timestamps = false;
 
-    protected $fillable = [
-        'user_id', 'product_id', 'quantity', 'price', 'tax','name'
+    protected $fillable = ['user_id','product_id','quantity','name','price','tax','added','removed','notes'];
+
+    protected $casts = [
+        'added' => 'array',
+        'removed' => 'array',
     ];
 
-   
     public function product()
     {
         return $this->belongsTo(Product::class);
     }
-
 }
