@@ -10,6 +10,9 @@ class Order extends Model
         'customer_id',
         'total_price',
         'call_number', 
+        'description',
+        'order_type',
+        
     ];
 
     public function items()

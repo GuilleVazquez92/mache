@@ -55,15 +55,35 @@
             </tbody>
         </table>
     </div>
-
+    
+    <!-- Descripción -->
     <div class="mb-4">
-        <label class="font-semibold mr-2">Número de llamador:</label>
-        <select wire:model="callNumber" class="border rounded px-2 py-1">
-            @for ($i = 1; $i <= 10; $i++)
+        <label class="font-semibold block mb-1">Descripción:</label>
+        <textarea wire:model="description"
+            class="block w-full border rounded px-3 py-2 h-24 resize-y focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Escribe aquí una descripción larga del pedido..."></textarea>
+    </div>
+
+        <!-- Número de llamador -->
+    <div class="mb-4 w-48 relative">
+        <label class="font-semibold block mb-1">Número de llamador:</label>
+        <select wire:model="callNumber" class="block w-full border rounded px-3 py-2 pr-8 bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500">
+            @for ($i = 0; $i <= 20; $i++)
                 <option value="{{ $i }}">{{ $i }}</option>
-                @endfor
+            @endfor
         </select>
     </div>
+
+
+    <!-- Tipo de pedido -->
+    <div class="mb-4 w-48 relative">
+        <label class="font-semibold block mb-1">Tipo de pedido:</label>
+        <select wire:model="orderType" class="block w-full border rounded px-3 py-2 pr-8 bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="1">Local</option>
+            <option value="2">Delivery</option>
+        </select>
+    </div>
+
 
     <button wire:click="checkout" wire:loading.attr="disabled" class="bg-green-500 rounded  text-white px-4 py-2 mt-3">
         <span wire:loading.remove wire:target='checkout'>Save</span>

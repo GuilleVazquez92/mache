@@ -15,7 +15,11 @@ class Cart extends Component
 
     private $currency_symbol;
 
-    public $callNumber; // <<< Agrega
+    public $callNumber;
+    
+    public $description;
+    
+    public $orderType;
 
     public function mount()
     {
@@ -27,6 +31,8 @@ class Cart extends Component
         $this->currency_symbol = config('settings.currency_symbol');
 
         $this->callNumber = 1; // valor por defecto
+        $this->orderType = 1;
+        $this->description = "" ; 
     }
 
 
@@ -81,6 +87,8 @@ class Cart extends Component
             'customer_id' => $customerId,
             'total_price' => $total_price,
             'call_number' => $this->callNumber, // número elegido
+            'description' => $this->description, // número elegido
+            'order_type'  => $this->orderType, // número elegido
         ]);
 
 
@@ -89,12 +97,13 @@ class Cart extends Component
             $product = Product::find($item->product_id);
 
             $order->items()->create([
-                'name' => $item->name,
-                'price' => $item->price,
-                'tax' => $item->tax,
-                'quantity' => $item->quantity,
-                'product_id' => $item->product_id,
-            ]);
+            'name' => $item->name,
+            'price' => $item->price,
+            'tax' => $item->tax,
+            'quantity' => $item->quantity,
+            'product_id' => $item->product_id,
+            'description' => $item->description, // aquí se guarda
+        ]);
             $total_price += $item->quantity * $item->price;
             $product->quantity = $product->quantity - $item->quantity;
             $product->save();
