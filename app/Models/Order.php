@@ -12,6 +12,7 @@ class Order extends Model
         'call_number', 
         'description',
         'order_type',
+        'pay_type',
         
     ];
 

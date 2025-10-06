@@ -84,6 +84,18 @@
         </select>
     </div>
 
+       <!-- Tipo de pago -->
+    <div class="mb-4 w-48 relative">
+        <label class="font-semibold block mb-1">Tipo de pago:</label>
+        <select wire:model="payType" class="block w-full border rounded px-3 py-2 pr-8 bg-white appearance-none focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="1">Efectivo</option>
+            <option value="2">POS</option>
+            <option value="3">Transferencia</option>
+            <option value="4">Cortesia</option>
+        </select>
+    </div>
+
+
 
     <button wire:click="checkout" wire:loading.attr="disabled" class="bg-green-500 rounded  text-white px-4 py-2 mt-3">
         <span wire:loading.remove wire:target='checkout'>Save</span>

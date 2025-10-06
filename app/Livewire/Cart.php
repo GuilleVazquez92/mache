@@ -12,14 +12,11 @@ use Livewire\Attributes\On;
 class Cart extends Component
 {
     public $cartItems = [];
-
     private $currency_symbol;
-
     public $callNumber;
-    
     public $description;
-    
     public $orderType;
+    public $payType;
 
     public function mount()
     {
@@ -30,9 +27,10 @@ class Cart extends Component
 
         $this->currency_symbol = config('settings.currency_symbol');
 
-        $this->callNumber = 1; // valor por defecto
+        $this->callNumber = 1;
         $this->orderType = 1;
         $this->description = "" ; 
+        $this->payType = 1 ; 
     }
 
 
@@ -86,9 +84,11 @@ class Cart extends Component
         $order = Order::create([
             'customer_id' => $customerId,
             'total_price' => $total_price,
-            'call_number' => $this->callNumber, // número elegido
-            'description' => $this->description, // número elegido
-            'order_type'  => $this->orderType, // número elegido
+            'call_number' => $this->callNumber, 
+            'description' => $this->description, 
+            'order_type'  => $this->orderType,
+            'pay_type'  => $this->payType,
+
         ]);
 
 

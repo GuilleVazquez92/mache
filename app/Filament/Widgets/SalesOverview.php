@@ -15,28 +15,36 @@ class SalesOverview extends BaseWidget
     {
         $currency_symbol = config('settings.currency_symbol');
 
-        $totalOrdersLast30Days = Order::where('created_at', '>=', Carbon::now()->subDays(30))->count();
-        $totalIncomeLast30Days = Order::where('created_at', '>=', Carbon::now()->subDays(30))->sum('total_price');
-        $totalcustomersLast30Days = Customer::where('created_at', '>=', Carbon::now()->subDays(30))->count();
+
+        $totalOrdersLast8Hours = Order::where('created_at', '>=', Carbon::now()->subHours(8))
+            ->where('pay_type', '<>', 4)
+            ->count();
+
+        $totalIncomeLast8Hours = Order::where('created_at', '>=', Carbon::now()->subHours(8))
+            ->where('pay_type', '<>', 4)
+            ->sum('total_price');
+
+        // $totalCustomersLast8Hours = Customer::where('created_at', '>=', Carbon::now()->subHours(8))->count();
+
 
         return [
-            Stat::make('Orders Count', $totalOrdersLast30Days)
-                    ->description("Total orders in the last 30 days")
+            Stat::make('Cantidad de Ordenes',$totalOrdersLast8Hours)
+                    ->description("Total de ordenes del dia")
                     ->descriptionIcon('heroicon-o-inbox-stack', IconPosition::Before)
                     ->chart([1,5,10,50])
                     ->color('success'),
 
-            Stat::make('Income', $currency_symbol.$totalIncomeLast30Days)
-                    ->description("Total income in the last 30 days")
+            Stat::make('Ingreso', $currency_symbol. $totalIncomeLast8Hours)
+                    ->description("Total de ingreso del dia")
                     ->descriptionIcon('heroicon-o-banknotes', IconPosition::Before)
                     ->chart([1,5,30, 50])
                     ->color('success'),
             
-            Stat::make('Customers Count', $totalcustomersLast30Days)
-                    ->description("Last 30 days customers count")
-                    ->descriptionIcon('heroicon-o-user-group', IconPosition::Before)
-                    ->chart([1,5,15, 25])
-                    ->color('success'),       
+            // Stat::make('Clientes',     $totalCustomersLast8Hours)
+            //         ->description("Last 30 days customers count")
+            //         ->descriptionIcon('heroicon-o-user-group', IconPosition::Before)
+            //         ->chart([1,5,15, 25])
+            //         ->color('success'),       
         ];
     }
 }
