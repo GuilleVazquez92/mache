@@ -13,9 +13,11 @@ class Error extends Component
     {
         return view('livewire.error');
     }
-
+    
     #[On('error')]
-    public function error( $error ){
+    public function handleError($error)
+    {
         $this->error = $error;
     }
+
 }   
